@@ -27,13 +27,15 @@ export function valuesByField(schemas, out = new Map()) {
  *  the public reference the facts come from (it leaves an item's fields open), so a call or value only one side names is
  *  a problem only when an article could state it wrongly: a call that is not served, or a value the facts do not know. */
 const EXACT = ["status", "priority", "waiting_on"]; // fields whose live list is complete: a value gone from it is a problem too
+const COMMON = ["actor_kind", "assignee_kind", "takeover", "scopes"]; // other names that mean one thing everywhere (`kind` and `state` do not)
 export function apiProblems(ours, live, liveTools) {
   const out = [...callsOf(ours)].filter((c) => !callsOf(live).has(c)).map((c) => `API: the facts have ${c}, live does not`);
   const known = valuesByField(Object.values(ours.components?.schemas ?? {}));
   const served = valuesByField([...Object.values(live.components?.schemas ?? {}), ...liveTools.map((t) => t.inputSchema)]);
   for (const f of EXACT) if (!served.has(f)) out.push(`API: live no longer lists the values of ${f}`);
-  for (const [f, values] of served) {
-    if (!known.has(f) || f === "code") continue; // error codes: a customer meets those of the gateway in front, named in the reference
+  for (const f of [...EXACT, ...COMMON]) {
+    if (!served.has(f) || !known.has(f)) continue;
+    const values = served.get(f);
     for (const v of values) if (!known.get(f).has(v)) out.push(`API: live has the value ${v} for ${f}, the facts do not`);
     if (EXACT.includes(f)) for (const v of known.get(f)) if (!values.has(v)) out.push(`API: the facts have the value ${v} for ${f}, live does not`);
   }
