@@ -1,5 +1,5 @@
 {
-  "about": "Project Mate prices copied from console shared/prices.json and derived examples computed mechanically.",
+  "about": "Project Mate prices, taken on 2026-12-27 from the pricing page and the console's shared/prices.json. blog/check-facts.mjs compares them with the live plans_and_prices tool before every article.",
   "version": "2026-12-17",
   "status": "approved",
   "min_deposit_usd": 20,
@@ -40,7 +40,7 @@
     "Workspace export (trk_export) and delete (trk_delete), never refused for balance",
     "Conditional polling with If-None-Match answering 304 Not Modified",
     "Refused calls (400, 401, 403, 404, 409, 412, 413, 415, 422, 429)",
-    "MCP initialize, ping, tools/list, resources/list, resources/templates/list and notifications"
+    "MCP initialize, ping, tools/list, resources/list, resources/templates/list, notifications, and the tools plans_and_prices and feedback_send"
   ],
   "mixed_calls": "assign-next answering 204 (nothing free), releasing an item nobody holds, removing an item already gone, and repairing an item with nothing to repair are charged as a read instead of a write.",
   "examples": [
@@ -65,5 +65,32 @@
       "sessions": 100,
       "usd": 0.5
     }
-  ]
+  ],
+  "plans": [
+    {
+      "id": "start",
+      "name": "Start",
+      "usd_per_month": 0,
+      "for": "One person or a small group, and their agents",
+      "people": 3,
+      "live_embed": false
+    },
+    {
+      "id": "team",
+      "name": "Team",
+      "usd_per_month": 90,
+      "for": "A company sharing its boards",
+      "people": 20,
+      "live_embed": false
+    },
+    {
+      "id": "app",
+      "name": "App",
+      "usd_per_month": 99,
+      "for": "Showing the board inside your own product",
+      "people": 100,
+      "live_embed": true
+    }
+  ],
+  "plan_note": "Three plans. Start has no monthly fee: calls are paid from prepaid credit. Team is US$90 a month, for up to 20 people who sign in to the shared boards. App is US$99 a month, for up to 100 people, and adds showing the board inside your own product with a live key. A plan's price is a monthly minimum that calls count towards, not an extra fee: on App, a month with US$10 of calls costs US$99, and a month with US$120 of calls costs US$120. Prices are per company, not per person; agents, and customers who view an embedded board, are not counted as people. Start covers up to 3 people from 1 February 2027 and has no limit on people until then. You can cancel or move to a smaller plan at any time; the change takes effect when the current month ends."
 }
