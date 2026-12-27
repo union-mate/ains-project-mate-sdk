@@ -113,6 +113,16 @@ async function mcp() {
   await tool("items_create", several); check(!has(await tool("item_list", { project_id: "APP" }), '"id":"APP-6"'), "mcp: the same items_create again makes nothing twice");
   check(has(await tool("people_list", {}), "coding-agent"), "mcp: people_list names who works here");
   await tool("project_update", { key: "APP", description: "The launch, start to end" }); check(has(await tool("project_list", {}), "The launch, start to end"), "mcp: a project keeps its description");
+  // a price written in several items: every place is shown, then one call changes the chosen items
+  await tool("items_create", { project_id: "APP", request_id: "prices", items: [{ title: "Pricing page says US$49" }, { title: "Invoice", description: "US$49, not US$490" }] });
+  const found = JSON.parse((await tool("items_find_text", { text: "US$49" })).content[0].text);
+  check(found.items?.length === 2 && found.complete, "mcp: items_find_text finds both items");
+  const replaced = await tool("items_replace_text", { request_id: "price-up", find: "US$49", replace: "US$59", items: (found.items ?? []).map((i) => ({ id: i.id, expected_version: i.version })) });
+  check(JSON.parse(replaced.content[0].text).changed?.length === 2, "mcp: items_replace_text changes both in one call");
+  const invoice = found.items?.find((i) => i.title === "Invoice")?.id, text = (r) => JSON.parse(r.content[0].text).item;
+  const now = text(await tool("item_get", { id: invoice })); check(now?.description === "US$59, not US$490", "mcp: a longer number is left alone");
+  // finished with the description it had before the work: the answer says so, and the item is done all the same
+  check(has(await tool("item_update", { id: invoice, expected_version: now?.version, status: "done" }), '"reminder"'), "mcp: finishing an item with its old description brings a reminder");
   await clear(ws);
 }
 
