@@ -114,6 +114,7 @@ jobs:
         if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
         env:
           AINS_API_KEY: ${{ secrets.AINS_TEST_API_KEY }}
+          ALLOW_BUSY: "1"
         run: |
           if [ -z "$AINS_API_KEY" ]; then echo "::notice::AINS_TEST_API_KEY is not set, so the facts were not compared with the live service."; exit 0; fi
           node blog/check-facts.mjs

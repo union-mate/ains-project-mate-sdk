@@ -76,7 +76,7 @@ async function main() {
     for (let i = 1; ; i++) {
       const r = await fetch(url, { ...init, headers: { ...headers, ...init.headers }, signal: AbortSignal.timeout(30_000) }).catch((e) => ({ ok: false, status: e.message }));
       if (r.ok) return r.json();
-      if (i === 4) throw new Error(`${url} answered ${r.status}`);
+      if (i === 4) throw Object.assign(new Error(`${url} answered ${r.status}`), { busy: r.status === 429 });
       await new Promise((done) => setTimeout(done, i * 5000));
     }
   };
@@ -97,4 +97,11 @@ async function main() {
   else console.log(`The facts match the live service: ${tools.length} tools, ${Object.keys(spec.paths).length} API paths, plans and prices.`);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  // The test key has a daily number of calls. Where nothing is published from the answer (CI, a preview), a used-up key is
+  // no reason to fail: ALLOW_BUSY=1. Before a real article it is, because then nobody has compared the facts.
+  try { await main(); } catch (e) {
+    if (!e.busy || process.env.ALLOW_BUSY !== "1") throw e;
+    console.log("::warning::The test key has no calls left for now, so the facts were not compared with the live service. The next article run compares them.");
+  }
+}

@@ -45,6 +45,7 @@ jobs:
       - name: Compare blog/facts with the live service
         env:
           AINS_API_KEY: ${{ secrets.AINS_TEST_API_KEY }}
+          ALLOW_BUSY: ${{ inputs.task == 'preview' && '1' || '' }}
         run: node blog/check-facts.mjs
 
   articles:
