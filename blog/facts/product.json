@@ -33,7 +33,8 @@
       "429",
       "500",
       "503"
-    ]
+    ],
+    "samples": "In code samples: project key APP, so project_id is APP; an item's id and key are the same, APP-12; actor worker-1; session run-1; version 41720913; request_id 5f0c-1. Never ids with an underscore."
   },
   "statuses": [
     "backlog",
