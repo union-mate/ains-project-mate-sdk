@@ -21,8 +21,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://dev-projectmate.ai-no-te.io/docs/tracker/quickstart"
-Documentation = "https://dev-projectmate.ai-no-te.io/docs/tracker/quickstart"
+Homepage = "https://projectmate.ai-no-te.io/docs/tracker/quickstart"
+Documentation = "https://projectmate.ai-no-te.io/docs/tracker/quickstart"
 Repository = "https://github.com/union-mate/ains-project-mate-sdk"
 
 [build-system]

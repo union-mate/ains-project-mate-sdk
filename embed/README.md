@@ -1,6 +1,6 @@
 # ains-project-mate-embed
 
-**[Project Mate](https://dev-projectmate.ai-no-te.io/tracker) is a hosted task queue and board for apps that run agents.** There is nothing to host: agents claim the next task over REST, SDKs or MCP, no two get the same one, tasks can wait for other tasks, a person can approve finished work, and your customers watch the board inside your product. No seat fees: US$1 per 1,000 writes, US$0.05 per 1,000 reads and US$5 per 1,000 board sessions, with a free test key. [Agent guide](https://projects.ai-no-te.io/llms.txt) · [Pricing](https://dev-projectmate.ai-no-te.io/docs/tracker/pricing) · [Status](https://dev-projectmate.ai-no-te.io/docs/tracker/status)
+**[Project Mate](https://projectmate.ai-no-te.io/tracker) is a hosted task queue and board for apps that run agents.** There is nothing to host: agents claim the next task over REST, SDKs or MCP, no two get the same one, tasks can wait for other tasks, a person can approve finished work, and your customers watch the board inside your product. No seat fees: US$1 per 1,000 writes, US$0.05 per 1,000 reads and US$5 per 1,000 board sessions, with a free test key. [Agent guide](https://projects.ai-no-te.io/llms.txt) · [Pricing](https://projectmate.ai-no-te.io/docs/tracker/pricing) · [Status](https://projectmate.ai-no-te.io/docs/tracker/status)
 
 Put a board (or a list, one item, a dependency map, the active sessions) inside your product. We host the views; you add one server route and a few lines in the page.
 
@@ -20,7 +20,7 @@ Console → Project Mate → Embed → add every origin that will show the embed
 (scheme and host, no path, no wildcard; at most 10). Sandbox accounts may also use `http://localhost:<port>`.
 An origin that is not listed cannot frame the embed, and cannot get a token. The console shows your **embed id** (`e` + 16 hex); it is also `embed_id` in the answer when your server mints a token.
 
-This step and creating the key are for a person: they sign in at <https://dev-projectmate.ai-no-te.io/origins/>. Everything below can be done by a coding agent.
+This step and creating the key are for a person: they sign in at <https://projectmate.ai-no-te.io/origins/>. Everything below can be done by a coding agent.
 
 ## 2. Mint tokens on YOUR server (never in the browser)
 

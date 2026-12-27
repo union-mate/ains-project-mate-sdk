@@ -4,7 +4,7 @@
   "description": "A shared work list for several agents and people: take the next item, hold it while you work, hand off with a note.",
   "author": {
     "name": "AINS",
-    "url": "https://dev-projectmate.ai-no-te.io/tracker"
+    "url": "https://projectmate.ai-no-te.io/tracker"
   },
   "repository": "https://github.com/union-mate/ains-project-mate-sdk",
   "license": "MIT",
@@ -15,13 +15,13 @@
     "multi-agent",
     "mcp"
   ],
-  "homepage": "https://dev-projectmate.ai-no-te.io/docs/tracker/quickstart?ref=claude-plugin",
+  "homepage": "https://projectmate.ai-no-te.io/docs/tracker/quickstart?ref=claude-plugin",
   "displayName": "Project Mate",
   "userConfig": {
     "api_key": {
       "type": "string",
       "title": "Project Mate key",
-      "description": "Create one at https://dev-projectmate.ai-no-te.io?ref=claude-plugin. A test key (ainsb_test_...) is free, but its board is cleared after 24 hours. Use a live key (ainsb_live_...) for work you want to keep.",
+      "description": "Create one at https://projectmate.ai-no-te.io?ref=claude-plugin. A test key (ainsb_test_...) is free, but its board is cleared after 24 hours. Use a live key (ainsb_live_...) for work you want to keep.",
       "sensitive": true,
       "required": true
     },
@@ -50,7 +50,7 @@
     }
   },
   "icon": "./.claude-plugin/icon.png",
-  "documentationUrl": "https://dev-projectmate.ai-no-te.io/docs/tracker/quickstart",
-  "privacyPolicyUrl": "https://dev-projectmate.ai-no-te.io/docs/tracker/privacy",
-  "termsOfServiceUrl": "https://dev-projectmate.ai-no-te.io/docs/tracker/terms"
+  "documentationUrl": "https://projectmate.ai-no-te.io/docs/tracker/quickstart",
+  "privacyPolicyUrl": "https://projectmate.ai-no-te.io/docs/tracker/privacy",
+  "termsOfServiceUrl": "https://projectmate.ai-no-te.io/docs/tracker/terms"
 }

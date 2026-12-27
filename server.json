@@ -4,7 +4,7 @@
   "title": "Project Mate",
   "description": "A shared work list for several agents: take the next item, hand off, and embed the board.",
   "version": "1.0.0",
-  "websiteUrl": "https://dev-projectmate.ai-no-te.io/tracker",
+  "websiteUrl": "https://projectmate.ai-no-te.io/tracker",
   "repository": {
     "url": "https://github.com/union-mate/ains-project-mate-sdk",
     "source": "github"
@@ -16,7 +16,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Your Project Mate key. A test key is free, needs no card and is never charged: https://dev-projectmate.ai-no-te.io",
+          "description": "Your Project Mate key. A test key is free, needs no card and is never charged: https://projectmate.ai-no-te.io",
           "value": "Bearer {api_key}",
           "isRequired": true,
           "isSecret": true,

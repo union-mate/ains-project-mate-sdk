@@ -33,13 +33,13 @@ The tools come from the `project-mate` MCP server. Boards hold projects (a short
 
 ## Show the board inside the user's app
 
-When asked to put the board in an app or a web page, read <https://dev-projectmate.ai-no-te.io/docs/tracker/embed.md> first, then build two things: a server route that mints a token, and a page that shows the board with the `ains-project-mate-embed` package, or the script tag in that page if the app has no bundler. If the tools above are missing you can still do this: that page shows how to add an item over the REST API.
+When asked to put the board in an app or a web page, read <https://projectmate.ai-no-te.io/docs/tracker/embed.md> first, then build two things: a server route that mints a token, and a page that shows the board with the `ains-project-mate-embed` package, or the script tag in that page if the app has no bundler. If the tools above are missing you can still do this: that page shows how to add an item over the REST API.
 
 Three steps only a person can do. Ask for them together, before you test:
 
-1. Create a key at <https://dev-projectmate.ai-no-te.io/keys/> (a test key is free and can embed on every plan; a live key needs the App plan, which the account's owner chooses in the console). The app's server needs a key even when you reached these tools without seeing one.
+1. Create a key at <https://projectmate.ai-no-te.io/keys/> (a test key is free and can embed on every plan; a live key needs the App plan, which the account's owner chooses in the console). The app's server needs a key even when you reached these tools without seeing one.
 2. Set it as `AINS_API_KEY` where the app's server runs, not in the chat or in a file in the repository.
-3. At <https://dev-projectmate.ai-no-te.io/origins/>, add the page's origin to that key, such as `http://localhost:3000` (local addresses only with a test key; `localhost` and `127.0.0.1` are two different origins).
+3. At <https://projectmate.ai-no-te.io/origins/>, add the page's origin to that key, such as `http://localhost:3000` (local addresses only with a test key; `localhost` and `127.0.0.1` are two different origins).
 
 Things that go wrong:
 
