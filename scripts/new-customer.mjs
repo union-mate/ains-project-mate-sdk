@@ -113,6 +113,19 @@ async function mcp() {
   await tool("items_create", several); check(!has(await tool("item_list", { project_id: "APP" }), '"id":"APP-6"'), "mcp: the same items_create again makes nothing twice");
   check(has(await tool("people_list", {}), "coding-agent"), "mcp: people_list names who works here");
   await tool("project_update", { key: "APP", description: "The launch, start to end" }); check(has(await tool("project_list", {}), "The launch, start to end"), "mcp: a project keeps its description");
+  // a price written in several items: every place is shown, then one call changes the chosen items
+  await tool("items_create", { project_id: "APP", request_id: "prices", items: [{ title: "Pricing page says US$49" }, { title: "Invoice", description: "US$49, not US$490" }] });
+  const json = (r) => JSON.parse(/```json\n([\s\S]*)\n```/.exec(r.content[0].text)?.[1] ?? r.content[0].text);
+  const found = json(await tool("items_find_text", { text: "US$49" }));
+  check(found.items?.length === 2 && found.complete, "mcp: items_find_text finds both items");
+  const replaced = await tool("items_replace_text", { request_id: "price-up", find: "US$49", replace: "US$59", items: (found.items ?? []).map((i) => ({ id: i.id, expected_version: i.version })) });
+  check(json(replaced).changed?.length === 2, "mcp: items_replace_text changes both in one call");
+  const invoice = found.items?.find((i) => i.title === "Invoice")?.id;
+  const now = json(await tool("item_get", { id: invoice })).item; check(now?.description === "US$59, not US$490", "mcp: a longer number is left alone");
+  // finished with the description it had before the work: the answer says so, and the item is done all the same
+  check(!has(await tool("item_update", { id: invoice, expected_version: now?.version, status: "done" }), '"reminder"'), "mcp: no reminder when the description was just corrected");
+  const plan = json(await tool("item_create", { project_id: "APP", title: "Payments", description: "Set up a separate account" })).item;
+  check(has(await tool("item_update", { id: plan?.id, expected_version: plan?.version, status: "done" }), '"reminder"'), "mcp: finishing an item with its old description brings a reminder");
   await clear(ws);
 }
 
@@ -175,7 +188,7 @@ async function waiting() {
 
 const parts = { docs: async () => { await docs("quickstart"); await docs("shared-boards"); }, ts: () => pkg("ts"), python: () => pkg("python"), mcp, errors, waiting };
 for (const name of process.argv.length > 2 ? process.argv.slice(2) : Object.keys(parts)) {
-  try { await parts[name](); } catch (e) { check(false, `${name} stopped`, String(e?.stack ?? e).slice(0, 400)); }
+  try { await parts[name](); } catch (e) { check(false, `${name} stopped`, String(e?.stack ?? e).slice(0, 400)); await clear(`${run}-${name}`).catch(() => undefined); } // leaves no workspace behind: a test key may have only three
 }
 console.log(problems.length ? `\n${problems.length} problem(s):\n- ${problems.join("\n- ")}` : "\nA new customer gets through.");
 process.exitCode = problems.length ? 1 : 0;
