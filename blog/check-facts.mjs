@@ -7,23 +7,36 @@ import { pathToFileURL } from "node:url";
 
 const facts = (f) => JSON.parse(readFileSync(new URL(`facts/${f}`, import.meta.url), "utf8"));
 
-/** Every call, and every field with its allowed values, as plain lines that can be compared. */
-export function apiLines(spec) {
-  const out = new Set();
-  for (const [path, ops] of Object.entries(spec.paths ?? {}))
-    for (const [method, op] of Object.entries(ops)) {
-      if (!/^(get|post|put|patch|delete)$/.test(method)) continue;
-      out.add(`${method.toUpperCase()} ${path}`);
-      for (const p of op.parameters ?? []) if (p.name) out.add(`${method.toUpperCase()} ${path} ?${p.name}`);
-    }
-  const walk = (node, at) => {
+/** Every call of an API description, as `METHOD /path`. */
+export const callsOf = (spec) => new Set(Object.entries(spec.paths ?? {}).flatMap(([path, ops]) => Object.keys(ops).filter((m) => /^(get|post|put|patch|delete)$/.test(m)).map((m) => `${m.toUpperCase()} ${path}`)));
+
+/** The allowed values of each field that lists them, by the field's name, over any number of schemas. */
+export function valuesByField(schemas, out = new Map()) {
+  const walk = (node, field) => {
     if (!node || typeof node !== "object") return;
-    if (Array.isArray(node.enum)) out.add(`${at} = ${node.enum.map(String).sort().join("|")}`);
-    for (const [k, v] of Object.entries(node.properties ?? {})) { out.add(`${at}.${k}`); walk(v, `${at}.${k}`); }
-    if (node.items) walk(node.items, `${at}[]`);
-    for (const k of ["anyOf", "oneOf", "allOf"]) for (const x of node[k] ?? []) walk(x, at);
+    if (Array.isArray(node.enum) && field) out.set(field, new Set([...(out.get(field) ?? []), ...node.enum.map(String)]));
+    for (const [k, v] of Object.entries(node.properties ?? {})) walk(v, k);
+    walk(node.items, field);
+    for (const k of ["anyOf", "oneOf", "allOf"]) for (const x of node[k] ?? []) walk(x, field);
   };
-  for (const [name, s] of Object.entries(spec.components?.schemas ?? {})) walk(s, name);
+  for (const s of schemas) walk(s, "");
+  return out;
+}
+
+/** Where the facts' API description says something the live one does not. The service describes itself more briefly than
+ *  the public reference the facts come from (it leaves an item's fields open), so a call or value only one side names is
+ *  a problem only when an article could state it wrongly: a call that is not served, or a value the facts do not know. */
+const EXACT = ["status", "priority", "waiting_on"]; // fields whose live list is complete: a value gone from it is a problem too
+export function apiProblems(ours, live, liveTools) {
+  const out = [...callsOf(ours)].filter((c) => !callsOf(live).has(c)).map((c) => `API: the facts have ${c}, live does not`);
+  const known = valuesByField(Object.values(ours.components?.schemas ?? {}));
+  const served = valuesByField([...Object.values(live.components?.schemas ?? {}), ...liveTools.map((t) => t.inputSchema)]);
+  for (const f of EXACT) if (!served.has(f)) out.push(`API: live no longer lists the values of ${f}`);
+  for (const [f, values] of served) {
+    if (!known.has(f) || f === "code") continue; // error codes: a customer meets those of the gateway in front, named in the reference
+    for (const v of values) if (!known.get(f).has(v)) out.push(`API: live has the value ${v} for ${f}, the facts do not`);
+    if (EXACT.includes(f)) for (const v of known.get(f)) if (!values.has(v)) out.push(`API: the facts have the value ${v} for ${f}, live does not`);
+  }
   return out;
 }
 
@@ -71,10 +84,12 @@ async function main() {
     return a.result;
   };
   const spec = await get(`${base}/tracker/v1/openapi.json`);
-  const tools = (await rpc("tools/list")).tools.map((t) => t.name);
+  const tools = (await rpc("tools/list")).tools;
   const plans = (await rpc("tools/call", { name: "plans_and_prices", arguments: {} })).content.map((c) => c.text ?? "").join("\n");
-  const bad = [...differences("API", apiLines(facts("openapi.tracker.json")), apiLines(spec)), ...differences("tools", new Set(product.mcp.tools), new Set(tools)),
+  const bad = [...apiProblems(facts("openapi.tracker.json"), spec, tools), ...differences("tools", new Set(product.mcp.tools), new Set(tools.map((t) => t.name))),
     ...countProblems(product.mcp), ...missingPrices(prices, plans)];
+  const news = [...callsOf(spec)].filter((c) => !callsOf(facts("openapi.tracker.json")).has(c));
+  if (news.length) console.log(`::notice::Live calls the facts do not mention (no article can use them yet): ${news.join(", ")}`);
   for (const b of bad) console.log(`::error::${b}`);
   if (bad.length) { console.log(`${bad.length} differences: bring blog/facts/ up to date. No article is written from old facts.`); process.exitCode = 1; }
   else console.log(`The facts match the live service: ${tools.length} tools, ${Object.keys(spec.paths).length} API paths, plans and prices.`);

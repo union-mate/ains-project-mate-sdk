@@ -1,17 +1,23 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { apiLines, countProblems, differences, missingPrices, priceLines } from "./check-facts.mjs";
+import { apiProblems, countProblems, differences, missingPrices, priceLines } from "./check-facts.mjs";
 
 const facts = (f) => JSON.parse(readFileSync(new URL(`facts/${f}`, import.meta.url), "utf8"));
 
-test("a new tool, a dropped field and a new allowed value are each named", () => {
+test("a new or missing tool is named", () => {
   assert.deepEqual(differences("tools", new Set(["a", "b"]), new Set(["b", "c"])), ["tools: live has c, the facts do not", "tools: the facts have a, live does not"]);
-  const spec = (values, field) => ({ paths: { "/x": { get: { parameters: [{ name: "q" }] } } }, components: { schemas: { Item: { properties: { status: { enum: values }, [field]: {} } } } } });
-  const d = differences("API", apiLines(spec(["done"], "old")), apiLines(spec(["done", "waiting"], "status2")));
-  assert.equal(d.length, 4);
-  assert.match(d.join("\n"), /live has Item\.status = done\|waiting/);
-  assert.match(d.join("\n"), /the facts have Item\.old/);
+});
+
+test("a call that is gone, a new value and a value that is gone are named; a briefer live description is not", () => {
+  const listed = { status: { enum: ["backlog", "done"] }, priority: { enum: ["high"] }, waiting_on: { enum: ["person"] } };
+  const ours = { paths: { "/a": { get: {} }, "/b": { get: {}, post: {} } }, components: { schemas: { Item: { properties: { ...listed, id: {} } } } } };
+  const live = { paths: { "/a": { get: {} }, "/b": { get: {}, post: {} }, "/new": { get: {} } }, components: { schemas: { Other: { properties: {} } } } };
+  const tools = (status) => [{ name: "t", inputSchema: { properties: { ...listed, filter: { properties: { status: { type: "array", items: { enum: status } } } }, status: undefined } } }];
+  assert.deepEqual(apiProblems(ours, live, tools(["backlog", "done"])), []);
+  assert.deepEqual(apiProblems(ours, { ...live, paths: { "/a": { get: {} } } }, tools(["backlog", "done"])), ["API: the facts have GET /b, live does not", "API: the facts have POST /b, live does not"]);
+  assert.deepEqual(apiProblems(ours, live, tools(["backlog", "review"])), ["API: live has the value review for status, the facts do not", "API: the facts have the value done for status, live does not"]);
+  assert.match(apiProblems(ours, live, []).join(), /no longer lists the values of status/);
 });
 
 test("a changed price is found", () => {
