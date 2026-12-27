@@ -3,7 +3,7 @@
   "name": "io.github.union-mate/project-mate",
   "title": "Project Mate",
   "description": "A shared work list for several agents: take the next item, hand off, and embed the board.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://projectmate.ai-no-te.io/tracker",
   "repository": {
     "url": "https://github.com/union-mate/ains-project-mate-sdk",
