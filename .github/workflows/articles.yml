@@ -4,6 +4,8 @@ on:
   schedule:
     # Mondays and Thursdays at 00:10 UTC (non-overlapping with other union-mate topic repos)
     - cron: "10 0 * * 1,4"
+    # Every day at 05:20 UTC, after the site's daily deploy: post the articles of the last days whose pages are live by now
+    - cron: "20 5 * * *"
   workflow_dispatch:
     inputs:
       task:
@@ -12,6 +14,7 @@ on:
         default: daily
         options:
           - daily
+          - post
           - check-keys
       dry_run:
         description: "Dry run (no writer calls, no posts, no commits)"
@@ -26,13 +29,32 @@ permissions:
   contents: read
 
 jobs:
+  # No article is written from facts the live service no longer agrees with.
+  facts:
+    if: (inputs.task || 'daily') == 'daily' && github.event.schedule != '20 5 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Compare blog/facts with the live service
+        env:
+          AINS_API_KEY: ${{ secrets.AINS_TEST_API_KEY }}
+        run: node blog/check-facts.mjs
+
   articles:
+    needs: facts
+    if: ${{ !cancelled() && (needs.facts.result == 'success' || needs.facts.result == 'skipped') }}
     uses: union-mate/.github/.github/workflows/publish-articles.yml@main
     with:
       config_path: blog/product.json
       content_repo: union-mate/ains-blog-content
       content_branch: main
-      task: ${{ inputs.task || 'daily' }}
+      task: ${{ inputs.task || (github.event.schedule == '20 5 * * *' && 'post') || 'daily' }}
       dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
       day: ${{ github.event_name == 'workflow_dispatch' && inputs.day || '' }}
     secrets: inherit

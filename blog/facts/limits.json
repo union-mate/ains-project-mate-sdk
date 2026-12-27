@@ -21,13 +21,19 @@
   },
   "items": {
     "max_links_per_item": 10,
-    "max_exclude_tags": 12
+    "max_exclude_tags": 12,
+    "max_linked_ids": 20,
+    "max_tags": 12,
+    "title_max_chars": 180,
+    "description_max_chars": 4000
   },
   "webhooks": {
     "max_per_workspace": 5,
     "max_events_per_webhook": 8,
     "url_max_chars": 2048,
-    "description_max_chars": 80
+    "description_max_chars": 80,
+    "answer_within_seconds": 5,
+    "max_tries": 3
   },
   "identifiers": {
     "workspace_max_chars": 128,
@@ -70,7 +76,8 @@
     "live_poll_seconds": 15,
     "proposed_calls_per_second": 20,
     "proposed_session_per_embed_minute": 30,
-    "proposed_session_per_ip_minute": 60
+    "proposed_session_per_ip_minute": 60,
+    "max_project_ids": 20
   },
   "team": {
     "invite_expiry_days": 7,
@@ -99,5 +106,9 @@
     "stale",
     "ended",
     "gone"
-  ]
+  ],
+  "mcp": {
+    "items_create_max": 20,
+    "items_replace_text_max": 20
+  }
 }

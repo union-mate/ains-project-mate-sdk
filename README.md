@@ -52,7 +52,7 @@ The authoritative OpenAPI 3.1 specification lives in [`openapi/tracker.json`](./
 ## Releasing & Automated Content
 
 - **SDK publishing** uses the organization reusable workflow [`union-mate/.github/.github/workflows/publish-sdk.yml`](https://github.com/union-mate/.github) plus PyPI OIDC Trusted Publishing (`.github/workflows/publish.yml`). Tagging `v<version>` or running **Publish SDKs** builds, tests, verifies provenance, and publishes all three packages.
-- **Automated developer tutorials** are configured under [`blog/`](./blog) (`product.json`, verified `facts/`, and `topics.json`) and run via the shared organization workflow [`union-mate/.github/.github/workflows/publish-articles.yml`](https://github.com/union-mate/.github) into [`union-mate/ains-blog-content`](https://github.com/union-mate/ains-blog-content).
+- **Automated developer tutorials** are configured under [`blog/`](./blog) (`product.json`, verified `facts/`, and `topics.json`) and run via the shared organization workflow [`union-mate/.github/.github/workflows/publish-articles.yml`](https://github.com/union-mate/.github) into [`union-mate/ains-blog-content`](https://github.com/union-mate/ains-blog-content). Before each article, `blog/check-facts.mjs` compares the facts with the live service; a difference stops the article. Every sentence must then be proven from those facts: an article that fails is not published, it becomes a pull request in the content repository.
 
 ## License
 
