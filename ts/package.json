@@ -21,7 +21,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "homepage": "https://dev-projectmate.ai-no-te.io/docs/tracker/quickstart",
+  "homepage": "https://projectmate.ai-no-te.io/docs/tracker/quickstart",
   "repository": {
     "type": "git",
     "url": "https://github.com/union-mate/ains-project-mate-sdk.git",

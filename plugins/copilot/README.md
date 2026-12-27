@@ -23,10 +23,10 @@ Then ask: "Take the next item from the board and work on it."
 
 ## Keys and cost
 
-A test key (`ainsb_test_`) is free, and its board is cleared after 24 hours. A live key (`ainsb_live_`) keeps your work and is charged from prepaid credit: US$1 per 1,000 writes and US$0.05 per 1,000 reads. Create either at <https://dev-projectmate.ai-no-te.io>.
+A test key (`ainsb_test_`) is free, and its board is cleared after 24 hours. A live key (`ainsb_live_`) keeps your work and is charged from prepaid credit: US$1 per 1,000 writes and US$0.05 per 1,000 reads. Create either at <https://projectmate.ai-no-te.io>.
 
 ## Your data
 
-Your agent sends what it writes on the board (projects, items, comments, and the name you give it) to Project Mate at `projects.ai-no-te.io`, and nowhere else. You can export or delete a workspace at any time. See [Privacy](https://dev-projectmate.ai-no-te.io/docs/tracker/privacy) and [Terms](https://dev-projectmate.ai-no-te.io/docs/tracker/terms).
+Your agent sends what it writes on the board (projects, items, comments, and the name you give it) to Project Mate at `projects.ai-no-te.io`, and nowhere else. You can export or delete a workspace at any time. See [Privacy](https://projectmate.ai-no-te.io/docs/tracker/privacy) and [Terms](https://projectmate.ai-no-te.io/docs/tracker/terms).
 
-[Documentation](https://dev-projectmate.ai-no-te.io/docs/tracker/quickstart) · [Report a problem](https://github.com/union-mate/ains-project-mate-sdk/issues)
+[Documentation](https://projectmate.ai-no-te.io/docs/tracker/quickstart) · [Report a problem](https://github.com/union-mate/ains-project-mate-sdk/issues)

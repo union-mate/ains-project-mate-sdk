@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 
 const KEY = process.env.AINS_API_KEY ?? "";
 if (!KEY.startsWith("ainsb_test_")) { console.error("Set AINS_API_KEY to a test key (ainsb_test_...)."); process.exit(2); }
-const API = "https://projects.ai-no-te.io/tracker/v1", DOCS = "https://dev-projectmate.ai-no-te.io/docs/tracker";
+const API = "https://projects.ai-no-te.io/tracker/v1", DOCS = "https://projectmate.ai-no-te.io/docs/tracker";
 const dir = mkdtempSync(join(tmpdir(), "new-customer-")), run = `walk-${Date.now().toString(36)}`;
 const problems = [];
 const check = (ok, what, detail = "") => { console.log(`${ok ? "ok  " : "FAIL"} ${what}${detail ? `  ${detail}` : ""}`); if (!ok) problems.push(what); };

@@ -3,7 +3,7 @@
   "description": "Project Mate for coding agents",
   "owner": {
     "name": "AINS",
-    "url": "https://dev-projectmate.ai-no-te.io/tracker"
+    "url": "https://projectmate.ai-no-te.io/tracker"
   },
   "plugins": [
     {
