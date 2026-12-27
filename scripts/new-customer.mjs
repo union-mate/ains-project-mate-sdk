@@ -123,7 +123,9 @@ async function mcp() {
   const invoice = found.items?.find((i) => i.title === "Invoice")?.id;
   const now = json(await tool("item_get", { id: invoice })).item; check(now?.description === "US$59, not US$490", "mcp: a longer number is left alone");
   // finished with the description it had before the work: the answer says so, and the item is done all the same
-  check(has(await tool("item_update", { id: invoice, expected_version: now?.version, status: "done" }), '"reminder"'), "mcp: finishing an item with its old description brings a reminder");
+  check(!has(await tool("item_update", { id: invoice, expected_version: now?.version, status: "done" }), '"reminder"'), "mcp: no reminder when the description was just corrected");
+  const plan = json(await tool("item_create", { project_id: "APP", title: "Payments", description: "Set up a separate account" })).item;
+  check(has(await tool("item_update", { id: plan?.id, expected_version: plan?.version, status: "done" }), '"reminder"'), "mcp: finishing an item with its old description brings a reminder");
   await clear(ws);
 }
 
