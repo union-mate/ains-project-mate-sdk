@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.union-mate/project-mate",
   "title": "Project Mate",
-  "description": "A shared work list for several agents: take the next item, hand off, and embed the board.",
-  "version": "1.0.1",
+  "description": "Agents share one board: a new chat picks up where the last one stopped. Embed it in your app.",
+  "version": "1.0.2",
   "websiteUrl": "https://projectmate.ai-no-te.io/tracker",
   "repository": {
     "url": "https://github.com/union-mate/ains-project-mate-sdk",

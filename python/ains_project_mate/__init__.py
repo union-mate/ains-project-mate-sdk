@@ -45,7 +45,7 @@ __all__ = [
     "verify_webhook",
     "DEFAULT_BASE_URL",
 ]
-__version__ = "0.3.4"
+__version__ = "0.3.5"
 
 ActorKind = Literal["agent", "person"]
 # why a waiting item waits: for a person, or for a problem to be fixed

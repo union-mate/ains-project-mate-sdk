@@ -11,7 +11,7 @@
     {
       "name": "project-mate",
       "source": "./",
-      "description": "A shared work list for several agents and people: take the next item, hold it while you work, hand off with a note.",
+      "description": "A shared board for your agents: see what each one did, and start a new chat that picks up where the last one stopped.",
       "category": "productivity",
       "version": "0.1.3"
     }
