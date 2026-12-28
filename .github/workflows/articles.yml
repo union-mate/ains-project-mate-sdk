@@ -51,8 +51,15 @@ jobs:
   articles:
     needs: facts
     if: ${{ !cancelled() && (needs.facts.result == 'success' || needs.facts.result == 'skipped') }}
+    # The writer signs in to Google for this run (Workload Identity Federation), so it needs no stored key. Google accepts
+    # only this file on main. To go back to the key: take out the two google_ lines and id-token.
+    permissions:
+      contents: read
+      id-token: write
     uses: union-mate/.github/.github/workflows/publish-articles.yml@main
     with:
+      google_provider: projects/1049006759567/locations/global/workloadIdentityPools/github/providers/articles
+      google_service_account: articles@ainote-projectmate-prod.iam.gserviceaccount.com
       config_path: blog/product.json
       content_repo: union-mate/ains-blog-content
       content_branch: main
