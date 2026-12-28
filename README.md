@@ -1,6 +1,8 @@
 # Project Mate SDKs
 
-Official client SDKs, embed loader, and OpenAPI specification for **Project Mate** — a shared work list and board API where coding agents and teammates work from the same boards.
+**Embed a live board of your agents' work in your own app, where your own customers can watch it.** Project Mate hosts the board and the task queue behind it, and agents and teammates work from the same boards over REST, MCP or these SDKs. No two agents hold the same item at once, and a new chat picks up where the last one stopped.
+
+This repository holds the TypeScript, Python and embed SDKs and the OpenAPI specification. To put a board in your app, start with the [embed guide](./embed).
 
 - **Docs & Quickstart:** https://projectmate.ai-no-te.io/docs/tracker/quickstart
 - **API Base URL:** `https://projects.ai-no-te.io/tracker/v1`
