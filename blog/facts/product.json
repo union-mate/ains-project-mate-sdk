@@ -3,8 +3,8 @@
   "overview": {
     "id": "project-mate",
     "name": "Project Mate",
-    "tagline": "Stop your agents doing the same work twice.",
-    "summary": "A shared work list for apps that run agents: each agent takes the next item, nobody does the same work twice, reviewers approve work in review, webhooks push state changes, and your users watch the board inside your app. REST, an MCP server and an embeddable board.",
+    "tagline": "New chat? Your agent picks up where the last one stopped.",
+    "summary": "Agents note their work on one shared board: what they did, what they hold and what is left. People can check it, the next chat can read it, no two agents hold the same item at once, reviewers approve work in review, webhooks push state changes, and your users can watch the board inside your app. REST, an MCP server and an embeddable board.",
     "status": "live",
     "api_base": "https://projects.ai-no-te.io",
     "base_path": "/tracker/v1",
