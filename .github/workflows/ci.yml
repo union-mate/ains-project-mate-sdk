@@ -73,11 +73,36 @@ jobs:
       - run: python -m build
       - run: python -m twine check dist/*
 
+  # The real-API tests spend calls of a shared test key with a daily limit, so they run only when a client package changed.
+  # When the changed files can't be read, they run.
+  changes:
+    name: Did a client package change?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      clients: ${{ steps.files.outputs.clients }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: files
+        env:
+          BASE: ${{ github.event_name == 'push' && github.event.before || 'HEAD^1' }}
+        run: |
+          clients=true
+          if files="$(git -c core.quotepath=false diff --name-only --no-renames "$BASE" HEAD)"; then
+            echo "$files"
+            if ! grep -v '\.md$' <<<"$files" | grep -qE '^(ts|python)/|^\.github/workflows/ci\.yml$'; then clients=false; fi
+          fi
+          echo "clients=$clients" | tee -a "$GITHUB_OUTPUT"
+
   # Agents competing for the same items on the real API. Needs the repository secret AINS_TEST_API_KEY: a free test key
   # (ainsb_test_...), whose sandbox is cleared after 24 h. Without it the tests are skipped and the job says so.
   live-api:
     name: Real API, competing agents
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    needs: changes
+    if: needs.changes.outputs.clients == 'true' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
