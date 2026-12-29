@@ -1,6 +1,6 @@
 {
   "name": "project-mate",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "A shared board for your agents: see what each one did, and start a new chat that picks up where the last one stopped.",
   "author": {
     "name": "AINS",
@@ -20,12 +20,7 @@
   "mcpServers": {
     "project-mate": {
       "type": "http",
-      "url": "https://projects.ai-no-te.io/tracker/v1/mcp",
-      "headers": {
-        "Authorization": "Bearer ${PROJECT_MATE_API_KEY}",
-        "AINS-Actor": "${PROJECT_MATE_ACTOR:-copilot}",
-        "AINS-Workspace": "${PROJECT_MATE_WORKSPACE:-default}"
-      }
+      "url": "https://projects.ai-no-te.io/tracker/v1/mcp"
     }
   }
 }

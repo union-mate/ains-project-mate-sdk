@@ -13,7 +13,7 @@
       "source": "./",
       "description": "A shared board for your agents: see what each one did, and start a new chat that picks up where the last one stopped.",
       "category": "productivity",
-      "version": "0.1.3"
+      "version": "0.1.4"
     }
   ]
 }
