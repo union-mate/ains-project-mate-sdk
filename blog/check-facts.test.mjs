@@ -25,6 +25,8 @@ test("a changed price is found", () => {
   const live = priceLines(prices).join("\n");
   assert.deepEqual(missingPrices(prices, live), []);
   assert.equal(missingPrices(prices, live.replace("$99 a month", "$109 a month")).length, 1);
+  assert.equal(missingPrices(prices, live.replace("then US$220", "then US$230")).length, 1);
+  assert.equal(missingPrices(prices, live.replace("| US$90 a month |", "| US$190 a month |")).length, 1);
 });
 
 test("the facts' own tool counts agree with their lists, and with what the text says", () => {
