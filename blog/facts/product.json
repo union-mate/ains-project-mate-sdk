@@ -34,7 +34,7 @@
       "500",
       "503"
     ],
-    "samples": "In code samples: project key APP, so project_id is APP; an item's id and key are the same, APP-12; actor worker-1; session run-1; version 41720913; request_id 5f0c-1. Never ids with an underscore."
+    "samples": "In code samples: project key APP, so project_id is APP; an item's id and key are the same, APP-12; actor worker-1; session run-1; version 41720913; request_id 5f0c-1. Never ids with an underscore. Every successful change of an item's content gives it a new version, and expected_version is required, so an article sends version 41720913 for only one successful change of an item. It describes a later change of the same item, such as a person's approval, in words and without a number: read the item again, then send the version from that answer."
   },
   "statuses": [
     "backlog",
