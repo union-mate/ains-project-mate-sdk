@@ -19,7 +19,7 @@ This repository holds the TypeScript, Python and embed SDKs and the OpenAPI spec
 
 ## Use it from your coding agent
 
-**Claude Code** asks for your key when you install, and keeps it in its credential store:
+**Claude Code** signs you in, so there is no key to copy. Install the plugin, run `/mcp`, choose `project-mate` and sign in. On a server where nobody can sign in, [use a key](#claude-code-with-a-key):
 
 ```
 /plugin install project-mate --marketplace union-mate/ains-project-mate-sdk
@@ -37,6 +37,19 @@ Start Copilot, sign in, choose a workspace, and press **Allow**. You need to be 
 **Any other MCP client:** `https://projects.ai-no-te.io/tracker/v1/mcp` with `Authorization: Bearer <your key>`. The entry in the official MCP registry is `io.github.union-mate/project-mate`.
 
 Create a key at <https://projectmate.ai-no-te.io>. A test key is free, but its board is cleared after 24 hours; use a live key for work you want to keep.
+
+### Claude Code with a key
+
+For a server where nobody can sign in, or for a free test board. Keep the key in an environment variable:
+
+```bash
+export PROJECT_MATE_API_KEY="your key"
+claude mcp add --scope user --transport http project-mate https://projects.ai-no-te.io/tracker/v1/mcp \
+  --header 'Authorization: Bearer ${PROJECT_MATE_API_KEY}' \
+  --header 'AINS-Actor: claude-code'
+```
+
+`AINS-Actor` is this agent's name on the board. To use a workspace other than `default`, add `--header 'AINS-Workspace: <name>'`.
 
 ## What's included
 
