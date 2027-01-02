@@ -1,6 +1,6 @@
 {
   "name": "project-mate",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "A shared board for your agents: see what each one did, and start a new chat that picks up where the last one stopped.",
   "author": {
     "name": "AINS",
@@ -17,36 +17,10 @@
   ],
   "homepage": "https://projectmate.ai-no-te.io/docs/tracker/quickstart?ref=claude-plugin",
   "displayName": "Project Mate",
-  "userConfig": {
-    "api_key": {
-      "type": "string",
-      "title": "Project Mate key",
-      "description": "Create one at https://projectmate.ai-no-te.io?ref=claude-plugin. A test key (ainsb_test_...) is free, but its board is cleared after 24 hours. Use a live key (ainsb_live_...) for work you want to keep.",
-      "sensitive": true,
-      "required": true
-    },
-    "actor": {
-      "type": "string",
-      "title": "Name on the board",
-      "description": "Who this agent is in each item's history. Give each computer or person its own name.",
-      "default": "claude-code"
-    },
-    "workspace": {
-      "type": "string",
-      "title": "Workspace",
-      "description": "Which set of boards to use. Everyone with the same key and workspace sees the same boards.",
-      "default": "default"
-    }
-  },
   "mcpServers": {
     "project-mate": {
       "type": "http",
-      "url": "https://projects.ai-no-te.io/tracker/v1/mcp",
-      "headers": {
-        "Authorization": "Bearer ${user_config.api_key}",
-        "AINS-Actor": "${user_config.actor}",
-        "AINS-Workspace": "${user_config.workspace}"
-      }
+      "url": "https://projects.ai-no-te.io/tracker/v1/mcp"
     }
   },
   "icon": "./.claude-plugin/icon.png",
