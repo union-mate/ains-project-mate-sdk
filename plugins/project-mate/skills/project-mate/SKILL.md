@@ -31,6 +31,16 @@ The tools come from the `project-mate` MCP server. Boards hold projects (a short
 - Finished: set `in_review` if a person should check the work, or `done` if not. `review_required` means the board wants a person's approval: use `in_review`.
 - Not finished: `release` with a `handoff_note` that says where you got to and what is left.
 
+## Iterations
+
+A project can run one iteration at a time: one goal and up to 5 items. `iteration` with `action: show` says whether one is running. Without one, work as above.
+
+- Start one (`plan`) only when the user asks. Read the last one's lesson first.
+- To hand in an item of the iteration, send `item_update` with status `in_review` and `proof`: what you ran and what you saw. You cannot set it to `done` yourself.
+- Work is checked by another chat, never the one that made it. If `assign_next` gives you a check, run the work yourself, then answer with `review_record`: `pass` with `proof`, or `changes` with `findings`.
+- While 3 items wait for a check, `assign_next` hands out checks and no new work.
+- `close` it when the goal is proven or on its last day, with a `lesson` for the next one. A person then approves the finished items once, on the board.
+
 ## Show the board inside the user's app
 
 When asked to put the board in an app or a web page, read <https://projectmate.ai-no-te.io/docs/tracker/embed.md> first, then build two things: a server route that mints a token, and a page that shows the board with the `ains-project-mate-embed` package, or the script tag in that page if the app has no bundler. If the tools above are missing you can still do this: that page shows how to add an item over the REST API.
