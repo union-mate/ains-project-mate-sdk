@@ -4,7 +4,7 @@
   "description": "A shared board for your agents: see what each one did, and start a new chat that picks up where the last one stopped.",
   "author": {
     "name": "AINS",
-    "url": "https://projectmate.ai-no-te.io/tracker"
+    "url": "https://dev-projectmate.ai-no-te.io/tracker"
   },
   "repository": "https://github.com/union-mate/ains-project-mate-sdk",
   "license": "MIT",

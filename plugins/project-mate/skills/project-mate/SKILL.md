@@ -47,7 +47,7 @@ A project can run one iteration at a time: one goal and up to 5 items. `iteratio
 
 ## Show the board inside the user's app
 
-When asked to put the board in an app or a web page, read <https://projectmate.ai-no-te.io/docs/tracker/embed.md> first, then build two things: a server route that mints a token, and a page that shows the board with the `ains-project-mate-embed` package, or the script tag in that page if the app has no bundler. If the tools above are missing you can still do this: that page shows how to add an item over the REST API.
+When asked to put the board in an app or a web page, build two things: a server route that mints a token, and a page that shows the board with the `ains-project-mate-embed` package. The code for both is in [embed.md](embed.md), beside this file. You can do this without the board's tools.
 
 Three steps only a person can do. Ask for them together, before you test:
 
