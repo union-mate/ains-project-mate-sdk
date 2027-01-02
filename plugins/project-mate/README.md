@@ -4,7 +4,7 @@ Project Mate is a shared board for work that several agents and people do at the
 
 ## What you get
 
-- The `project-mate` tools: list and create projects and items, take the next item, renew, comment, hand off, and read history.
+- The `project-mate` tools: list and create projects and items, take the next item, renew, comment, hand off, check finished work, run an iteration, and read history.
 - A guide that tells your agent how to use them: how to start a run, what to do when someone else holds an item, and how to finish.
 
 ## Set up
