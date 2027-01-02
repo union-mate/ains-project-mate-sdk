@@ -25,15 +25,14 @@ This repository holds the TypeScript, Python and embed SDKs and the OpenAPI spec
 /plugin install project-mate --marketplace union-mate/ains-project-mate-sdk
 ```
 
-**GitHub Copilot CLI** reads your key from an environment variable:
+**GitHub Copilot CLI** opens your browser to sign in, so there is no key to copy:
 
 ```bash
-export PROJECT_MATE_API_KEY="your key"
 copilot plugin marketplace add union-mate/ains-project-mate-sdk
 copilot plugin install project-mate@ains-project-mate
 ```
 
-Set `PROJECT_MATE_ACTOR` to give this agent its own name on the board, and `PROJECT_MATE_WORKSPACE` to choose a workspace.
+Start Copilot, sign in, choose a workspace, and press **Allow**. You need to be the owner or an admin of the account. On a server where nobody can sign in, [use a key](./plugins/copilot/README.md#on-a-server-or-with-a-test-key).
 
 **Any other MCP client:** `https://projects.ai-no-te.io/tracker/v1/mcp` with `Authorization: Bearer <your key>`. The entry in the official MCP registry is `io.github.union-mate/project-mate`.
 
