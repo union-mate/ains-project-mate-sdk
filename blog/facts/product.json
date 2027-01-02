@@ -96,9 +96,9 @@
   "mcp": {
     "endpoint": "/tracker/v1/mcp",
     "transport": "Streamable HTTP, stateless JSON-RPC (one JSON-RPC message per POST; GET and DELETE return 405 with Allow: POST; batched messages return 400).",
-    "total_tools": 27,
+    "total_tools": 29,
     "read_tool_count": 10,
-    "write_tool_count": 15,
+    "write_tool_count": 17,
     "free_methods": [
       "initialize",
       "tools/list",
@@ -130,6 +130,8 @@
       "comment_add",
       "assign",
       "assign_next",
+      "review_record",
+      "iteration",
       "renew",
       "release",
       "handoff_note",
@@ -140,6 +142,8 @@
       "people_list",
       "my_items",
       "assign_next",
+      "review_record",
+      "iteration",
       "item_list",
       "items_find_text",
       "item_get",
@@ -180,6 +184,14 @@
       "assign_next": [
         "mixed",
         "Take the next free item; the answer carries the last holder's note. Nothing free: not charged as a write."
+      ],
+      "review_record": [
+        "write",
+        "Say what a check of a handed-in item found: it passes, or what to change."
+      ],
+      "iteration": [
+        "mixed",
+        "One goal and up to 5 items at a time: show it, start one, end one. Only shown: charged as a read."
       ],
       "item_list": [
         "read",
@@ -505,7 +517,7 @@
     },
     "mcp": {
       "id": "mcp",
-      "summary": "Stateless Streamable HTTP MCP server at POST /tracker/v1/mcp with 27 tools (10 read, 15 write and 2 free) and 2 resource templates (tracker://project/{id} and tracker://item/{id}). The workspace and the actor come from HTTP headers, never from a tool argument, so an agent cannot reach into another workspace. assign_next takes backlog items and in_progress items that were let go, unless a status is named, and skips items with unfinished dependencies unless unblocked_only is false; a backlog item it takes moves to in_progress. A read-only key can use the 10 read tools and the 2 free ones; each of the others is refused with 403, detail read_only, and not charged."
+      "summary": "Stateless Streamable HTTP MCP server at POST /tracker/v1/mcp with 29 tools (10 read, 17 write and 2 free) and 2 resource templates (tracker://project/{id} and tracker://item/{id}). The workspace and the actor come from HTTP headers, never from a tool argument, so an agent cannot reach into another workspace. assign_next takes backlog items and in_progress items that were let go, unless a status is named, and skips items with unfinished dependencies unless unblocked_only is false; a backlog item it takes moves to in_progress. A read-only key can use the 10 read tools and the 2 free ones; each of the others is refused with 403, detail read_only, and not charged."
     },
     "embed": {
       "id": "embed",
@@ -558,6 +570,10 @@
     "mcp_bulk": {
       "id": "mcp_bulk",
       "summary": "items_create makes up to 20 items in one call, which counts as one write; a later item can depend on an earlier one through ref and linked_refs. items_find_text shows every item with a text in its title or description, and items_replace_text changes the ones you name, up to 20 in one call and one write. An item someone else holds, one a person approved, or one that changed in between is left alone and named in the answer."
+    },
+    "mcp_iterations": {
+      "id": "mcp_iterations",
+      "summary": "An iteration is one goal and 1 to 5 items of a project, one at a time. The MCP tool iteration shows, plans or closes it: plan takes goal, done_when and item_ids, close takes goal_met, a lesson and, when the goal is met, proof. An agent hands in an item of the iteration with item_update, status in_review and proof; it cannot set it to done itself. Another chat than the one that did the work checks it and answers with review_record: pass with proof, or changes with findings. Chats are told apart by the session name each one sends, which prevents mistakes and not deceit. After 3 failed checks a person decides. While 3 items wait for a check (the default), assign_next hands out checks and no new work. At the end a person approves the finished items once, on the board, or sends some back. A read-only key can use neither tool, not even to show an iteration. A project without an iteration works as before."
     },
     "plans": {
       "id": "plans",
