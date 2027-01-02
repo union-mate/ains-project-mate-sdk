@@ -51,7 +51,8 @@ export function differences(what, ours, live) {
 /** Prices the live answer must name, as it writes them. */
 export function priceLines(prices) {
   const op = (id) => `$${Number(prices.ops[id].usd_per_1000)} per 1,000`;
-  return [...prices.plans.filter((p) => p.usd_per_month > 0).map((p) => `| $${p.usd_per_month} a month |`),
+  const plan = ({ usd_per_month: usd, first_months: first }) => (first ? `| US$${first.usd_per_month} a month for your first ${first.full_months} full months, then US$${usd} a month` : `| US$${usd} a month |`);
+  return [...prices.plans.filter((p) => p.usd_per_month > 0).map(plan),
     `${op("trk_write")} writes`, `${op("trk_read")} reads`, `${op("trk_embed")} board sessions`];
 }
 export const missingPrices = (prices, text) => priceLines(prices).filter((l) => !text.includes(l)).map((l) => `prices: the live plans and prices do not say "${l}"`);

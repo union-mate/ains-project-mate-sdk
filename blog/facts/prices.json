@@ -1,5 +1,5 @@
 {
-  "about": "Project Mate prices, taken on 2026-12-27 from the pricing page and the console's shared/prices.json. blog/check-facts.mjs compares them with the live plans_and_prices tool before every article.",
+  "about": "Project Mate prices, taken on 2026-12-31 from the pricing page and the console's shared/prices.json. blog/check-facts.mjs compares them with the live plans_and_prices tool before every article.",
   "version": "2026-12-17",
   "status": "approved",
   "min_deposit_usd": 20,
@@ -86,11 +86,12 @@
     {
       "id": "app",
       "name": "App",
-      "usd_per_month": 99,
+      "usd_per_month": 220,
+      "first_months": { "usd_per_month": 99, "full_months": 6 },
       "for": "Showing the board inside your own product",
       "people": 100,
       "live_embed": true
     }
   ],
-  "plan_note": "Three plans. Start has no monthly fee: calls are paid from prepaid credit. Team is US$90 a month, for up to 20 people who sign in to the shared boards. App is US$99 a month, for up to 100 people, and adds showing the board inside your own product with a live key. A plan's price is a monthly minimum that calls count towards, not an extra fee: on App, a month with US$10 of calls costs US$99, and a month with US$120 of calls costs US$120. Prices are per company, not per person; agents, and customers who view an embedded board, are not counted as people. Start covers up to 3 people from 1 February 2027 and has no limit on people until then. You can cancel or move to a smaller plan at any time; the change takes effect when the current month ends."
+  "plan_note": "Start has no monthly fee: calls are paid from prepaid credit. Team is US$90 a month, for up to 20 people who sign in to the shared boards. App is US$99 a month for your first 6 full months, then US$220 a month, for up to 100 people, and adds showing the board inside your own product with a live key. Whoever states App's price states both amounts, US$99 and US$220, and when the price changes. App's lower price is given once per customer: it covers the days left in the month you join and your next 6 full months, and then the regular price starts by itself. Scale is US$499 a month, arranged in writing, not chosen in the console. A plan's price is a monthly minimum that calls count towards, not an extra fee: on Team, a month with US$10 of calls costs US$90, and a month with US$120 of calls costs US$120. Prices are per company, not per person; agents, and customers who view an embedded board, are not counted as people. Start covers up to 3 people from 1 February 2027 and has no limit on people until then. You can cancel or move to a smaller plan at any time; the change takes effect when the current month ends."
 }
